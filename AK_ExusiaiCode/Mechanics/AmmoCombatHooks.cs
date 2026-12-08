@@ -151,7 +151,21 @@ internal sealed class AmmoCombatHooks : HookedSingletonModel, ISecondaryResource
             }
         }
 
-        command.BeforeDamage(() => ApplyAmmoForNextDamageInstance(command));
+        if (data.AttackModes.TryGetValue(cardPlay, out AmmoAttackInfo? info) &&
+            info.Mode != AmmoAttackMode.Free)
+        {
+            // BeforeDamage replaces the callback. Keep the attack's existing behavior
+            // and settle ammo just before damage is calculated for this hit.
+            Func<Task>? original = Effects.CardEffectRuntime.BeforeDamageCallback(command);
+            command.BeforeDamage(async () =>
+            {
+                if (original != null)
+                    await original();
+
+                await ApplyAmmoForNextDamageInstance(command);
+            });
+        }
+
         if (player.Character is Characters.Exusiai)
             Effects.CardEffectRuntime.Configure(command);
         return Task.CompletedTask;

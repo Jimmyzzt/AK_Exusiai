@@ -1,5 +1,6 @@
 using System.Runtime.CompilerServices;
 using AK_Exusiai.Cards;
+using HarmonyLib;
 using MegaCrit.Sts2.Core.Commands.Builders;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -10,6 +11,22 @@ namespace AK_Exusiai.Effects;
 
 internal static class CardEffectRuntime
 {
+    internal static readonly AccessTools.FieldRef<AttackCommand, Func<Task>?> BeforeDamageCallback =
+        AccessTools.FieldRefAccess<AttackCommand, Func<Task>?>("_beforeDamage");
+
+    private static readonly AccessTools.FieldRef<AttackCommand, string?> AttackerVfx =
+        AccessTools.FieldRefAccess<AttackCommand, string?>("_attackerVfx");
+    private static readonly AccessTools.FieldRef<AttackCommand, string?> AttackerSfx =
+        AccessTools.FieldRefAccess<AttackCommand, string?>("_attackerSfx");
+    private static readonly AccessTools.FieldRef<AttackCommand, string?> TmpAttackerSfx =
+        AccessTools.FieldRefAccess<AttackCommand, string?>("_tmpAttackerSfx");
+    private static readonly AccessTools.FieldRef<AttackCommand, bool> ShouldPlayAnimation =
+        AccessTools.FieldRefAccess<AttackCommand, bool>("_shouldPlayAnimation");
+    private static readonly AccessTools.FieldRef<AttackCommand, string?> AttackerAnimName =
+        AccessTools.FieldRefAccess<AttackCommand, string?>("_attackerAnimName");
+    private static readonly AccessTools.FieldRef<AttackCommand, float> AttackerAnimDelay =
+        AccessTools.FieldRefAccess<AttackCommand, float>("_attackerAnimDelay");
+
     private sealed class PlayState(CardEffectConfig config)
     {
         internal readonly CardEffectConfig Config = config;
@@ -73,10 +90,10 @@ internal static class CardEffectRuntime
         string Audio(string? s, string? t) => s != null ? "event:" + s : t != null ? "audio:" + t : "";
         var fallback = new EffectRecipe
         {
-            Launch = Visual(command._attackerVfx), Hit = Visual(command.HitVfx),
-            LaunchSound = Audio(command._attackerSfx, command._tmpAttackerSfx), HitSound = Audio(command.HitSfx, command.TmpHitSfx),
-            Animation = command._shouldPlayAnimation ? command._attackerAnimName ?? "" : "",
-            AnimationDelay = command._attackerAnimDelay,
+            Launch = Visual(AttackerVfx(command)), Hit = Visual(command.HitVfx),
+            LaunchSound = Audio(AttackerSfx(command), TmpAttackerSfx(command)), HitSound = Audio(command.HitSfx, command.TmpHitSfx),
+            Animation = ShouldPlayAnimation(command) ? AttackerAnimName(command) ?? "" : "",
+            AnimationDelay = AttackerAnimDelay(command),
         };
         EffectRecipe recipe = CardEffectPlayer.Resolve(state.Config, fallback);
         if (state.Config.HitInterval >= 0) command.WithWaitBeforeHit(0, 0);
@@ -85,7 +102,7 @@ internal static class CardEffectRuntime
         List<Creature> actualTargets = [];
         command.WithHitVfxNode(target => { actualTargets.Add(target); return null; });
         command.WithHitFx().WithAttackerFx().WithNoAttackerAnim();
-        Func<Task>? original = command._beforeDamage;
+        Func<Task>? original = BeforeDamageCallback(command);
         command.BeforeDamage(async () =>
         {
             try { await CardEffectPlayer.Play(state.Playback, state.Config, recipe, command.Attacker!, actualTargets.ToArray(), attack: true); }
