@@ -38,7 +38,7 @@ public sealed partial class ExusiaiAppearanceSelectBackground : Control
     private NGoldArrowButton? _nextCharacter;
     private NGoldArrowButton? _previousOutfit;
     private NGoldArrowButton? _nextOutfit;
-    private NButton _moreSettings = null!;
+    private NButton? _moreSettings;
 
     public override void _Ready()
     {
@@ -52,14 +52,23 @@ public sealed partial class ExusiaiAppearanceSelectBackground : Control
         _outfitName = GetNode<Label>("OutfitSelector/Name");
         _characterSelectScreen = FindCharacterSelectScreen();
 
-        CreateSettingsButton();
-
         CreateArrowButtons();
         ConnectCharacterSelectButtons();
         _characterName.Resized += PositionArrowButtons;
         _outfitName.Resized += PositionArrowButtons;
         CallDeferred(nameof(PositionArrowButtons));
         RefreshAppearance();
+
+        try
+        {
+            CreateSettingsButton();
+        }
+        catch (Exception exception)
+        {
+            _moreSettings?.QueueFreeSafely();
+            _moreSettings = null;
+            Entry.Logger.Warn($"Unable to create Exusiai's More Settings button: {exception}");
+        }
     }
 
     private void CreateSettingsButton()
@@ -211,10 +220,13 @@ public sealed partial class ExusiaiAppearanceSelectBackground : Control
 
         _previousCharacter.FocusNeighborRight = _nextCharacter.GetPath();
         _nextCharacter.FocusNeighborLeft = _previousCharacter.GetPath();
-        _previousCharacter.FocusNeighborBottom = _moreSettings.GetPath();
-        _nextCharacter.FocusNeighborBottom = _moreSettings.GetPath();
-        _moreSettings.FocusNeighborTop = _previousCharacter.GetPath();
-        _moreSettings.FocusNeighborBottom = _previousOutfit.GetPath();
+        _previousCharacter.FocusNeighborBottom = _moreSettings?.GetPath() ?? _previousOutfit.GetPath();
+        _nextCharacter.FocusNeighborBottom = _moreSettings?.GetPath() ?? _nextOutfit.GetPath();
+        if (_moreSettings is { } settings)
+        {
+            settings.FocusNeighborTop = _previousCharacter.GetPath();
+            settings.FocusNeighborBottom = _previousOutfit.GetPath();
+        }
         _previousOutfit.FocusNeighborTop = _previousCharacter.GetPath();
         _nextOutfit.FocusNeighborTop = _nextCharacter.GetPath();
         _previousOutfit.FocusNeighborRight = _nextOutfit.GetPath();
