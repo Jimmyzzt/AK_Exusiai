@@ -192,6 +192,7 @@ dotnet build .\AK_Exusiai.csproj /p:RunPckExport=false /p:CopyModOnBuild=false
 - 实现所需的官方/授权源素材及最终资源都要进入 Git，不能只存在某台电脑。来源和用途记入对应 `SOURCES.md`。
 - 不提交整套游戏资源、无关批量提取结果或其他 Mod 的自制素材。大文件需要 Git LFS 时先单独启用并验证。
 - 公共仓库介绍只介绍 Mod，不自行填写维护者与合作者的分工。素材来源集中于 `docs/archive/CREDITS.md` 及各 `SOURCES.md`；`free` 目录名不代表已确认任意用途的许可，不擅自为全部素材或共同代码选择许可证。
+- 能天使工坊正式版（`public`）默认用 `tools/upload-workshop.ps1` 上传，无须切换本机游戏分支。测试版（`public-beta`）由维护者手动上传。见 [Steam 工坊上传流程](docs/workshop/STEAM_UPLOAD.md)。
 - 工坊介绍源稿位于 `docs/workshop/description.zh-CN.md` 和 `docs/workshop/description.en.md`；更新说明也在该目录。上传包仅使用本 Mod 的 DLL/PCK/JSON；工坊依赖 ID、Mod ID、Git tag 是不同字段。正式发布时统一清单版本和更新记录，保留现有标签与工坊条目 ID。
 
 ## 8. 参考资料优先级
