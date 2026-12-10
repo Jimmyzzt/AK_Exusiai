@@ -14,7 +14,7 @@ Penguin Logistics veteran and owner of Apple Pie Logistics, Exusiai is here to e
 
 ## Compatibility
 
-**Compatible with the stable 0.111.1 and beta 0.113 versions.**
+**Compatible with the stable 0.111.1 and beta 0.114 versions.**
 
 Subscribe to and enable [RitsuLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3747602295).
 

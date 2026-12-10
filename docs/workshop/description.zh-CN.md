@@ -14,7 +14,7 @@
 
 ## 兼容
 
-**适配正式版 0.111.1 和 测试版 0.113**
+**适配正式版 0.111.1 和 测试版 0.114**
 
 需要订阅并启用 [RitsuLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3747602295)。
 
