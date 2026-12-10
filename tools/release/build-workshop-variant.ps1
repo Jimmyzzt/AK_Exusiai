@@ -7,7 +7,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$projectDir = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+$projectDir = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 $project = Join-Path $projectDir 'AK_Exusiai.csproj'
 
 if (-not $GameDataDir) {

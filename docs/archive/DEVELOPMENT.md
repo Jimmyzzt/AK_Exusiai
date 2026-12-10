@@ -58,7 +58,7 @@ dotnet build .\AK_Exusiai.csproj -c Release /p:ModOutputDir=release/AK_Exusiai/ 
 | `tools/` | 卡图/特效管理器、图标生成和资源验证脚本 |
 | `docs/` | 当前说明、设计表和历史归档 |
 
-替换能力图标后，使用 Python 3 与 Pillow 运行 `tools/generate_power_icons.py`，生成 64×64/256×256 两套资源，再让 Godot 重新导入。卡图与音效制作流程见 [工具总览](../../tools/README.md)。
+替换能力图标后，使用 Python 3 与 Pillow 运行 `tools/assets/generate_power_icons.py`，生成 64×64/256×256 两套资源，再让 Godot 重新导入。卡图与音效制作流程见 [工具总览](../../tools/README.md)。
 
 当前导出预设排除了源码、文档、参考素材、制作工具和 Spine 编辑器扩展；自定义音效的 `SOURCES.md` 会被包含。发布时仍需核对实际 PCK 内容。
 

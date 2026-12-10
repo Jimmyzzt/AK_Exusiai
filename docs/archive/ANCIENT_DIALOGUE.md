@@ -50,8 +50,8 @@
 结构检查使用 PowerShell 7：
 
 ```powershell
-.\tools\validate_ancient_dialogue.ps1
-.\tools\validate_ancient_dialogue.ps1 -PckPath '<实际部署的 AK_Exusiai.pck 路径>'
+.\tools\validation\validate_ancient_dialogue.ps1
+.\tools\validation\validate_ancient_dialogue.ps1 -PckPath '<实际部署的 AK_Exusiai.pck 路径>'
 ```
 
 检查九个事件、连续编号、唯一说话人、按钮、成对标签、中英键一致、建筑师结束标记；可选 PCK 检查会逐字节比较打包文本和源码。

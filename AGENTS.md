@@ -6,7 +6,7 @@
 
 - Mod ID、程序集名、PCK 名：`AK_Exusiai`。
 - 角色：能天使 / Exusiai；初始最大生命 77，初始金币 99。
-- 当前卡牌设计：`docs/AK_Exusiai-Card_V1.3.csv`；V1.3 更新说明见 `docs/workshop/CHANGELOG_V1.3.md`，V1.2 卡表与旧记录也位于 `docs/archive/`。
+- 当前卡牌设计：`docs/AK_Exusiai-Card_V1.3.csv`；V1.3 更新说明见 `docs/archive/CHANGELOG_V1.3.md`，V1.2 卡表与旧记录也位于 `docs/archive/`。
 - 遗物与药水设计：`docs/AK_Exusiai-Relic_Potion_V1.2.csv`。
 - 当前状态：Mod 已发布；同一份本地源码可分别编译游戏正式版 v0.111.1 与测试版 v0.114.0，仍需实机逐项回归并由维护者上传。正式卡图、六套外观、能量 UI、转场与卡牌音效已接入。内容统计、构建证据和待验项目只维护在进度页，不把源码实现写成已在线发布。
 - 当前进度和待测项只维护在 `docs/PROGRESS.md`，不要在本页追加流水账。
@@ -29,7 +29,7 @@
 dotnet build .\AK_Exusiai.csproj
 ```
 
-默认命令以 0.114 API 开发和部署。正式发布的两套包分别执行 `tools/build-workshop-variant.ps1 -Branch public` 和 `-Branch public-beta`；当前游戏安装须与分支匹配，或用 `-GameDataDir` 提供对应 DLL 与 `release_info.json` 快照。脚本把 DLL、PCK、JSON 分别写到 `dist/workshop/public/` 与 `dist/workshop/public-beta-0.114.0/`，不改游戏 `mods/`。正式版清单的最低游戏版本为 0.111.1，测试版为 0.114.0。上传时使用同一工坊条目，并将每次内容上传的最早、最新支持分支均设为对应的 `public` 或 `public-beta`；两项都不要留作 `Any`。
+默认命令以 0.114 API 进行本地开发和部署。
 
 需要无界面验证运行时加载时，先按本机 `local.props` 设置 `$sts2GameDir`，并将 `$smokeLogPath` 设为可写日志路径；再在游戏安装目录设置 Steam App ID 后启动。已在 2026-09-28 验证能正常初始化 Steamworks、Mod 注册和补丁。`SlayTheSpire2.exe` 是启动器，命令返回后游戏进程可能仍在运行，要等进程退出并检查指定日志，再进行下一次构建。
 
@@ -166,9 +166,9 @@ dotnet build .\AK_Exusiai.csproj /p:RunPckExport=false /p:CopyModOnBuild=false
 - `PowerAssetProfile` 当前加载静态 `Texture2D`；GIF 不会自动成为逐帧能力图标。动态效果需要 Godot 场景和专用 UI。
 - 能量视觉分为描述小图标、卡牌费用图标和战斗能量计数器场景；旋转/获得能量动画来自场景和 `NEnergyCounter`，不是 GIF。
 - 当前原版资源尺寸：遗物小图/轮廓 85×85，大图 256×256；药水小图/轮廓 80×80，原版大图 256×256。均使用透明方形画布；本项目药水资源配置覆盖小图和轮廓，大图支持需另行核对当前框架。
-- 能力图标必须使用独立的 64×64 与 256×256 运行时纹理；更新源图后运行 `tools/generate_power_icons.py`。SVG 也要检查实际导入尺寸，避免触发 Flash 时覆盖角色。
+- 能力图标必须使用独立的 64×64 与 256×256 运行时纹理；更新源图后运行 `tools/assets/generate_power_icons.py`。SVG 也要检查实际导入尺寸，避免触发 Flash 时覆盖角色。
 - 原版角色 `IconTexture` 为 85×85，且历史记录和顶部面板会直接使用该纹理尺寸；高分辨率源图保留在 `references/`，运行时角色头像由资源脚本缩放到 85×85。
-- 本项目遗物使用一张 256×256 主图兼作小图和大图，药水使用一张 80×80 主图；两者各有同尺寸白色轮廓图。替换源图后运行 `& $GodotExe --headless --path . --script .\tools\generate_item_assets.gd`，映射与详细说明见 `tools/README.md`。
+- 本项目遗物使用一张 256×256 主图兼作小图和大图，药水使用一张 80×80 主图；两者各有同尺寸白色轮廓图。替换源图后运行 `& $GodotExe --headless --path . --script .\tools\assets\generate_item_assets.gd`，映射与详细说明见 `tools/README.md`。
 - `*.import` 是可再生元数据且被忽略。协作时提交源 PNG/JPG/SVG，并以完整构建中的 `reimport`、`savepack` 记录确认进入 PCK。
 
 ## 6. 标准实现与测试流程
@@ -192,7 +192,8 @@ dotnet build .\AK_Exusiai.csproj /p:RunPckExport=false /p:CopyModOnBuild=false
 - 实现所需的官方/授权源素材及最终资源都要进入 Git，不能只存在某台电脑。来源和用途记入对应 `SOURCES.md`。
 - 不提交整套游戏资源、无关批量提取结果或其他 Mod 的自制素材。大文件需要 Git LFS 时先单独启用并验证。
 - 公共仓库介绍只介绍 Mod，不自行填写维护者与合作者的分工。素材来源集中于 `docs/archive/CREDITS.md` 及各 `SOURCES.md`；`free` 目录名不代表已确认任意用途的许可，不擅自为全部素材或共同代码选择许可证。
-- 能天使工坊正式版（`public`）默认用 `tools/upload-workshop.ps1` 上传，无须切换本机游戏分支。测试版（`public-beta`）由维护者手动上传。见 [Steam 工坊上传流程](docs/workshop/STEAM_UPLOAD.md)。
+- 正式发布所需的构建、工坊上传和 GitHub Release 流程统一见 [发布流程](docs/workshop/RELEASE.md)。以后发布相关操作说明也更新在该文档。
+- 工具按用途放在 `tools/` 子目录，入口和命令见 [工具索引](tools/README.md)。
 - 工坊介绍源稿位于 `docs/workshop/description.zh-CN.md` 和 `docs/workshop/description.en.md`；更新说明也在该目录。上传包仅使用本 Mod 的 DLL/PCK/JSON；工坊依赖 ID、Mod ID、Git tag 是不同字段。正式发布时统一清单版本和更新记录，保留现有标签与工坊条目 ID。
 
 ## 8. 参考资料优先级

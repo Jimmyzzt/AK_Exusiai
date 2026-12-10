@@ -14,7 +14,7 @@ if ($UploadDraft -and -not $TargetCommit) {
     throw 'Specify the full Git commit SHA used to build both packages.'
 }
 
-$root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+$root = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 $output = Join-Path $root "dist/github/$Tag"
 $files = 'AK_Exusiai.dll', 'AK_Exusiai.pck', 'AK_Exusiai.json'
 $packages = foreach ($branch in 'public', 'public-beta') {

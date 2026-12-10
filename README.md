@@ -39,7 +39,7 @@ GitHub 的 **Download ZIP 是源码，不是可直接安装的 Mod 包**。若�
 dotnet build .\AK_Exusiai.csproj
 ```
 
-上面的命令默认使用 0.113 API。双分支发布包使用 `tools/build-workshop-variant.ps1 -Branch public` 或 `-Branch public-beta`，两者分别输出到 `dist/workshop/` 下的独立目录，构建时不会部署到游戏。当前游戏安装必须与目标分支匹配；也可用 `-GameDataDir` 指向包含目标游戏 DLL 和 `release_info.json` 的快照。完整构建前请退出游戏。仓库目前没有统一代码许可证；源码公开不代表项目内全部代码和素材获得任意用途的授权。
+上面的命令默认以 0.114 API 构建。双分支构建、Steam 创意工坊和 GitHub Release 操作见 [发布流程](docs/workshop/RELEASE.md)。完整构建前请退出游戏。仓库目前没有统一代码许可证；源码公开不代表项目内全部代码和素材获得任意用途的授权。
 
 ## 致谢
 

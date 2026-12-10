@@ -11,7 +11,7 @@ from pathlib import Path
 from PIL import Image
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "references/official/spine/char_4188_confes/defaultskin"
 TARGET = ROOT / "AK_Exusiai/images/ancients/confess47"
 RESOURCE = "res://AK_Exusiai/images/ancients/confess47"

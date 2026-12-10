@@ -4,7 +4,7 @@ import re
 from PIL import Image
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 POWER_DIR = ROOT / "AK_Exusiai" / "images" / "powers"
 SIZES = (64, 256)
 for source in POWER_DIR.iterdir():

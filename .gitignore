@@ -18,6 +18,7 @@ SpineGodotExtension4.5.1/
 export/
 dist/
 release/
+!/tools/release/
 *.pck
 *.dll
 *.deps.json

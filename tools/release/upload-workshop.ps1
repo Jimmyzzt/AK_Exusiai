@@ -9,7 +9,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+$root = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 [xml]$local = Get-Content -LiteralPath (Join-Path $root 'local.props')
 $game = [string]$local.Project.PropertyGroup.Sts2Dir
 $steamData = Join-Path $game 'data_sts2_windows_x86_64'

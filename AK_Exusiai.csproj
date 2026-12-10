@@ -40,7 +40,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Remove=".godot/**;.idea/**;.vs/**;bin/**;obj/**;tmp/**;stat/**;tests/**;tools/WorkshopUpload/**" />
+    <Compile Remove=".godot/**;.idea/**;.vs/**;bin/**;obj/**;tmp/**;stat/**;tests/**;tools/release/WorkshopUpload/**" />
     <Compile Include="stat/mod/**/*.cs" />
     <EmbeddedResource Remove=".godot/**;.idea/**;.vs/**;bin/**;obj/**;tmp/**;stat/**" />
     <None Remove=".godot/**;.idea/**;.vs/**;bin/**;obj/**;tmp/**;stat/**" />

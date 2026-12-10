@@ -5,7 +5,7 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 BASE = "https://torappu.prts.wiki/assets/char_spine/char_4188_confes/"
 OUTPUT = ROOT / "references/official/spine/char_4188_confes"
 HEADERS = {"User-Agent": "Mozilla/5.0", "Referer": "https://prts.wiki/"}

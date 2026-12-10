@@ -40,4 +40,4 @@ runtime icon uses `references/free/art/主-主机.png`. Their original source no
 remain in the adjacent research folders.
 
 Runtime icons and white outline silhouettes are built by the project's
-`tools/generate_item_assets.gd` manifest.
+`tools/assets/generate_item_assets.gd` manifest.

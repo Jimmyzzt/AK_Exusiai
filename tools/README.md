@@ -9,6 +9,15 @@ $GodotExe = [string]$exusiaiLocalProps.Project.PropertyGroup.GodotExe
 
 常用入口：[卡图管理器](card_art_manager/README.md)、[卡牌特效与音效管理器](card_effect_manager/README.md)。工具与原始参考素材不随 PCK 发布，工具导出的正式资源才进入游戏。
 
+| 目录 | 用途 |
+| --- | --- |
+| `release/` | 构建、打包和上传，操作见 [发布流程](../docs/workshop/RELEASE.md) |
+| `assets/` | 生成图标、处理 Spine 资源 |
+| `localization/` | 同步本地化 |
+| `validation/` | 检查先古对话和 Spine 配置 |
+| `card_art_manager/` | 卡图编辑和导出 |
+| `card_effect_manager/` | 卡牌特效、音效和目录生成 |
+
 ## Item asset generation
 
 Generate exact 64×64 and 256×256 runtime variants for every custom power icon:
@@ -16,13 +25,13 @@ Generate exact 64×64 and 256×256 runtime variants for every custom power icon:
 Requires Python 3 and Pillow. SVG dimensions are rewritten directly; PNG variants are resized by Pillow.
 
 ```powershell
-python .\tools\generate_power_icons.py
+python .\tools\assets\generate_power_icons.py
 ```
 
 Run from the repository root after replacing a relic, potion, character icon, or its source image:
 
 ```powershell
-& $GodotExe --headless --path . --script .\tools\generate_item_assets.gd
+& $GodotExe --headless --path . --script .\tools\assets\generate_item_assets.gd
 ```
 
 The manifest in `generate_item_assets.gd` maps tracked source images to runtime assets. It crops transparent margins, preserves aspect ratio, places relics on a 256×256 canvas and potions on an 80×80 canvas, then creates a white filled silhouette with a small dilation as the outline image. The runtime character icon is generated at the base game's 85×85 size so the top panel and run-history layout do not expand around the source artwork.
@@ -38,7 +47,7 @@ After copying the extension, let Godot scan and import the `.atlas`, `.png`, and
 
 ```powershell
 & $GodotExe --headless --editor --path . --import
-& $GodotExe --headless --path . --script .\tools\validate_spine_setup.gd
+& $GodotExe --headless --path . --script .\tools\validation\validate_spine_setup.gd
 ```
 
 The current ordinary Godot 4.5.1 Mono editor passes this validation; MegaDot is not required for the checked-in default Exusiai Spine scene. Keep `editor/export/convert_text_resources_to_binary=false` in `project.godot`, because binary conversion breaks the external custom Spine resource dependencies when they are loaded from the mod PCK.
@@ -54,14 +63,14 @@ Original downloads and their hashes remain under `references/official/spine/`; o
 CONFESS-47's front, back, and build sources can be fetched from its PRTS index and prepared with a local converter executable. The build texture is normalized to its atlas-declared size; the original stays unchanged under `references/official/spine/char_4188_confes/`.
 
 ```powershell
-python .\tools\fetch_confess47_spine.py
-python .\tools\prepare_confess47_spine.py .\tmp\SpineSkeletonDataConverter.exe
+python .\tools\assets\fetch_confess47_spine.py
+python .\tools\assets\prepare_confess47_spine.py .\tmp\SpineSkeletonDataConverter.exe
 ```
 
 PRTS `build` textures are stored at two-thirds of the pixel dimensions declared by their `.atlas` files. Copying one unchanged makes the runtime sample the wrong rectangles and displays the character as scattered fragments. Keep the downloaded PNG unchanged under `references/`, then normalize only the runtime copy to the atlas page size:
 
 ```powershell
-& $GodotExe --headless --path . --script .\tools\normalize_spine_texture.gd -- `
+& $GodotExe --headless --path . --script .\tools\assets\normalize_spine_texture.gd -- `
   .\references\official\spine\char_103_angel\defaultskin\build\build_char_103_angel.atlas `
   .\references\official\spine\char_103_angel\defaultskin\build\build_char_103_angel.png `
   .\AK_Exusiai\images\character\spine\default\build_char_103_angel.png
@@ -92,8 +101,8 @@ Edit shared visual/audio presets in the standalone Godot window and preview them
 Use PowerShell 7 to validate both dialogue tables, including contiguous indices, speakers, buttons, markup, matching locale keys, and Architect ending metadata:
 
 ```powershell
-.\tools\validate_ancient_dialogue.ps1
-.\tools\validate_ancient_dialogue.ps1 -PckPath '<path to deployed AK_Exusiai.pck>'
+.\tools\validation\validate_ancient_dialogue.ps1
+.\tools\validation\validate_ancient_dialogue.ps1 -PckPath '<path to deployed AK_Exusiai.pck>'
 ```
 
 The optional PCK check compares both packed dialogue tables with the source bytes. It does not launch the game or edit saves. Dialogue timing, sources and the in-game checklist are documented in [ANCIENT_DIALOGUE.md](../docs/archive/ANCIENT_DIALOGUE.md).
