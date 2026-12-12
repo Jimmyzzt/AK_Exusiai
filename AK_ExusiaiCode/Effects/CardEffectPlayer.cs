@@ -120,7 +120,7 @@ internal static class CardEffectPlayer
         var attacker = room?.GetCreatureNode(owner);
         var victim = room?.GetCreatureNode(targets.FirstOrDefault() ?? owner);
         if (room == null || attacker == null || victim == null) return;
-        string appearance = $"{ExusiaiAppearanceManager.SelectedCharacterIndex}:{ExusiaiAppearanceManager.SelectedSkinIndex}";
+        string appearance = ExusiaiAppearanceSync.For(owner.Player).OffsetKey;
         float[] offset = config.AppearanceOffsets.GetValueOrDefault(appearance) ?? config.Offset;
         // Creature-local offsets remain stable as the combat viewport moves.
         Vector2 source = attacker.VfxSpawnPosition + attacker.GetGlobalTransform().BasisXform(new Vector2(offset[0], offset[1]));

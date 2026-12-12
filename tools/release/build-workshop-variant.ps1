@@ -25,9 +25,9 @@ if (-not (Test-Path -LiteralPath $releaseInfoPath)) {
 
 $gameVersion = ([string]((Get-Content -LiteralPath $releaseInfoPath -Raw | ConvertFrom-Json).version)).TrimStart('v')
 $api = if ($Branch -eq 'public') { '0.111.0' } else { '0.114.0' }
-$versionPrefix = if ($Branch -eq 'public') { '0.111.' } else { '0.114.' }
-if (-not $gameVersion.StartsWith($versionPrefix, [StringComparison]::Ordinal)) {
-    throw "The $Branch build needs game $versionPrefix*, but $releaseInfoPath reports $gameVersion."
+$supportedVersions = if ($Branch -eq 'public') { '0.111.*' } else { '0.114.*', '0.115.*' }
+if (-not ($supportedVersions | Where-Object { $gameVersion -like $_ })) {
+    throw "The $Branch build needs game $($supportedVersions -join ' or '), but $releaseInfoPath reports $gameVersion."
 }
 
 $folder = if ($Branch -eq 'public') { 'public' } else { 'public-beta-0.114.0' }
@@ -54,7 +54,6 @@ finally {
 $manifestPath = Join-Path $outputDir 'AK_Exusiai.json'
 $manifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
 $manifest.min_game_version = if ($Branch -eq 'public') { '0.111.1' } else { '0.114.0' }
-if ($Branch -eq 'public') { ($manifest.dependencies | Where-Object id -eq 'STS2-RitsuLib').version = '0.6.14' }
 $manifest | ConvertTo-Json -Depth 20 | Set-Content -LiteralPath $manifestPath -Encoding utf8
 
 $expected = @('AK_Exusiai.dll', 'AK_Exusiai.json', 'AK_Exusiai.pck')

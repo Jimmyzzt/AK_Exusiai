@@ -21,7 +21,7 @@
 
 ## 安装与兼容
 
-本地源码现可分别构建游戏正式版 v0.111.1 和测试版 v0.113.1，前置依赖 [RitsuLib 0.6.14](https://steamcommunity.com/sharedfiles/filedetails/?id=3747602295)。[工坊页面](https://steamcommunity.com/sharedfiles/filedetails/?id=3801483321)中的实际上传版本可能较旧；多人游戏请保持游戏、Mod、依赖版本以及内容 Mod 加载顺序一致。
+本地源码现可分别构建游戏正式版 v0.111.1 和测试版 v0.115.0，前置依赖 [RitsuLib 0.6.21](https://steamcommunity.com/sharedfiles/filedetails/?id=3747602295)。[工坊页面](https://steamcommunity.com/sharedfiles/filedetails/?id=3801483321)中的实际上传版本可能较旧；多人游戏请保持游戏、Mod、依赖版本以及内容 Mod 加载顺序一致。
 
 GitHub 的 **Download ZIP 是源码，不是可直接安装的 Mod 包**。若使用维护者提供的手动安装包，请将 `AK_Exusiai.dll`、`AK_Exusiai.pck` 和 `AK_Exusiai.json` 放入游戏的 `mods/AK_Exusiai/`，并安装匹配版本的 RitsuLib。
 
@@ -53,4 +53,4 @@ dotnet build .\AK_Exusiai.csproj
 
 Exusiai of Penguin Logistics is bringing Ammo, Overload, angelic blessings, and a whole logistics crew to the Spire. The current local build registers 105 cards, 9 character relics, 6 potions, two Ancients with 20 relics, six appearances across Exusiai and Exusiai the New Covenant, and both Simplified Chinese and English localization.
 
-The local source now builds separately for stable v0.111.1 and beta v0.113.1, both requiring RitsuLib 0.6.14. Check the [Workshop page](https://steamcommunity.com/sharedfiles/filedetails/?id=3801483321) for the version actually uploaded. See the [English Workshop description](docs/workshop/description.en.md) for the feature list and feedback instructions.
+The local source now builds separately for stable v0.111.1 and beta v0.115.0, both requiring RitsuLib 0.6.21. Check the [Workshop page](https://steamcommunity.com/sharedfiles/filedetails/?id=3801483321) for the version actually uploaded. See the [English Workshop description](docs/workshop/description.en.md) for the feature list and feedback instructions.

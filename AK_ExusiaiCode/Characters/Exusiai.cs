@@ -77,13 +77,6 @@ public sealed class Exusiai :
 
     protected override CreatureAnimator? SetupCustomCreatureAnimator(MegaSprite controller)
     {
-        return ExusiaiAppearanceManager.IsNewCovenant
-            ? SetupNewCovenantAnimator(controller)
-            : SetupExusiaiAnimator(controller);
-    }
-
-    private static CreatureAnimator SetupExusiaiAnimator(MegaSprite controller)
-    {
         AnimState idle = new("Idle", isLooping: true);
         AnimState start = new("Start");
         AnimState attack = new("Attack");
@@ -103,33 +96,10 @@ public sealed class Exusiai :
         animator.AddAnyState("Idle", idle);
         animator.AddAnyState("Dead", dead);
         animator.AddAnyState("Hit", hit);
-        animator.AddAnyState("Attack", attack);
-        animator.AddAnyState("Cast", cast);
-        animator.AddAnyState("Relaxed", relaxed);
-        return animator;
-    }
-
-    private static CreatureAnimator SetupNewCovenantAnimator(MegaSprite controller)
-    {
-        AnimState idle = new("Idle", isLooping: true);
-        AnimState start = new("Start");
-        AnimState attack = new("Attack_Loop");
-        AnimState cast = new("Skill_3_Skill");
-        AnimState hit = new("Idle");
-        AnimState dead = new("Die");
-        AnimState relaxed = new("Idle", isLooping: true);
-
-        start.NextState = idle;
-        attack.NextState = idle;
-        cast.NextState = idle;
-        hit.NextState = idle;
-        relaxed.AddBranch("Idle", idle);
-
-        CreatureAnimator animator = new(start, controller);
-        animator.AddAnyState("Start", start);
-        animator.AddAnyState("Idle", idle);
-        animator.AddAnyState("Dead", dead);
-        animator.AddAnyState("Hit", hit);
+        // A late remote selection can change the skeleton without rebuilding the animator.
+        bool NewCovenant() => controller.HasAnimation("Skill_3_Skill");
+        animator.AddAnyState("Attack", new AnimState("Attack_Loop") { NextState = idle }, NewCovenant);
+        animator.AddAnyState("Cast", new AnimState("Skill_3_Skill") { NextState = idle }, NewCovenant);
         animator.AddAnyState("Attack", attack);
         animator.AddAnyState("Cast", cast);
         animator.AddAnyState("Relaxed", relaxed);

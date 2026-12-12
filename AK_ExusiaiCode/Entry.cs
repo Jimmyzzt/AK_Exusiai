@@ -28,6 +28,7 @@ public partial class Entry
         Assembly assembly = Assembly.GetExecutingAssembly();
         RitsuLibFramework.EnsureGodotScriptsRegistered(assembly, Logger);
         ExusiaiAppearanceManager.Initialize();
+        ExusiaiAppearanceSync.Initialize();
         Effects.CardEffectStore.Initialize();
         ExusiaiKeywords.Register();
         ModTypeDiscoveryHub.RegisterModAssembly(ModId, assembly);
@@ -52,6 +53,8 @@ public partial class Entry
         _patcher.RegisterPatch<ExusiaiDeathAnimationPatch>();
         _patcher.RegisterPatch<ExusiaiGameOverAnimationPatch>();
         _patcher.RegisterPatch<ExusiaiNewCovenantCombatAnimationPatch>();
+        _patcher.RegisterPatch<ExusiaiPlayerVisualsPatch>();
+        _patcher.RegisterPatch<ExusiaiMerchantPlayersPatch>();
         _patcher.RegisterPatch<ExusiaiMerchantCharacterReadyPatch>();
         _patcher.RegisterPatch<ExusiaiMerchantCharacterPlayAnimationPatch>();
         _patcher.RegisterPatch<ExusiaiFakeMerchantScalePatch>();

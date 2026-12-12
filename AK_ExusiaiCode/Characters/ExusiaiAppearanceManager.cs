@@ -74,12 +74,19 @@ internal static class ExusiaiAppearanceManager
     }
 
     internal static int SelectedSkinCount => SelectedCharacter.Skins.Length;
-    internal static bool IsNewCovenant => SelectedCharacterIndex == 1;
+    internal readonly record struct Appearance(byte Family, byte Outfit)
+    {
+        public bool IsValid => Family < Characters.Length && Outfit < Characters[Family].Skins.Length;
+        public string OffsetKey => $"{Family}:{Outfit}";
+    }
+
+    internal static Appearance Local => new((byte)SelectedCharacterIndex, (byte)SelectedSkinIndex);
+    private static SkinDefinition GetSkin(Appearance look) => Characters[look.Family].Skins[look.Outfit];
     internal static string SelectedCharacterNameKey => SelectedCharacter.NameKey;
     internal static string SelectedSkinNameKey => SelectedSkin.NameKey;
     internal static string SelectedBackgroundPath => SelectedCharacter.BackgroundPath;
-    internal static string SelectedMerchantAnimation =>
-        SelectedSkin.MerchantUsesSpecial ? "Special" : "Relax";
+    internal static string MerchantAnimation(Appearance look) =>
+        GetSkin(look).MerchantUsesSpecial ? "Special" : "Relax";
 
     private static CharacterDefinition SelectedCharacter =>
         Characters[SelectedCharacterIndex];
@@ -118,6 +125,7 @@ internal static class ExusiaiAppearanceManager
         _selectedCharacter = Wrap(index, Characters.Length);
         Save();
         BeginSelectedCombatPreload();
+        ExusiaiAppearanceSync.Publish();
     }
 
     internal static void SelectSkin(int index)
@@ -126,6 +134,7 @@ internal static class ExusiaiAppearanceManager
         SelectedSkins[_selectedCharacter] = Wrap(index, SelectedSkinCount);
         Save();
         BeginSelectedCombatPreload();
+        ExusiaiAppearanceSync.Publish();
     }
 
     internal static bool ApplyCombatSkin(Node root)
@@ -143,8 +152,11 @@ internal static class ExusiaiAppearanceManager
         return skeletonData is not null && ApplySkeletonData(spineNode, skeletonData);
     }
 
-    internal static bool ApplyBuildSkinToSprite(Node spineNode) =>
-        ApplySkinToSprite(spineNode, SelectedSkin.BuildSkeletonPath);
+    internal static bool ApplyBuildSkinToSprite(Node spineNode, Appearance look) =>
+        ApplySkinToSprite(spineNode, GetSkin(look).BuildSkeletonPath);
+
+    internal static bool ApplyCombatSkinToSprite(Node spineNode, Appearance look) =>
+        ApplySkinToSprite(spineNode, GetSkin(look).CombatSkeletonPath);
 
     internal static Node? FindSpineSprite(Node node)
     {
