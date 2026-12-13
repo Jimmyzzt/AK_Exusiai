@@ -45,7 +45,7 @@ internal static class CardEffectRuntime
         remaining = 0;
         if (play == null || source != play.Card || dealer != play.Player.Creature ||
             source is not ExusiaiCardTemplate || source.Type != CardType.Attack || !props.IsPoweredAttack() ||
-            !States.TryGetValue(play, out var state) || state.Config.HitInterval < 0 || state.Playback.AttackStartedAt == null)
+            !States.TryGetValue(play, out var state) || !state.Config.UsesCustomInterval || state.Playback.AttackStartedAt == null)
             return false;
         remaining = RemainingInterval(state.Config.HitInterval,
             System.Diagnostics.Stopwatch.GetElapsedTime(state.Playback.AttackStartedAt.Value).TotalSeconds);
@@ -96,7 +96,7 @@ internal static class CardEffectRuntime
             AnimationDelay = AttackerAnimDelay(command),
         };
         EffectRecipe recipe = CardEffectPlayer.Resolve(state.Config, fallback);
-        if (state.Config.HitInterval >= 0) command.WithWaitBeforeHit(0, 0);
+        if (state.Config.UsesCustomInterval) command.WithWaitBeforeHit(0, 0);
         // Capture the actual target chosen by AttackCommand, including random targeting.
         // Never draw another RNG value for a visual effect.
         List<Creature> actualTargets = [];

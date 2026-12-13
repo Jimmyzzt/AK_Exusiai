@@ -20,6 +20,7 @@ public sealed class CardEffectConfig
     // -1 preserves the native attack pacing. Shared editor presets export this
     // alongside the sound/VFX choices, independently of the launch-to-hit delay.
     public float HitInterval { get; set; } = -1;
+    internal bool UsesCustomInterval => HitInterval >= 0 && Patches.CardAttackIntervalPatch.Available;
     public float Volume { get; set; } = 1;
     public float[] Offset { get; set; } = [0, 0];
     public Dictionary<string, float[]> AppearanceOffsets { get; set; } = [];

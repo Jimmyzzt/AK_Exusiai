@@ -139,7 +139,7 @@ public partial class CardEffectBridge : Node
                     await CardEffectPlayer.Play(session, config, CardEffectPlayer.Resolve(config), _player.Creature, targets, attack: request.IsAttack);
                     if (i + 1 < request.Hits)
                     {
-                        float wait = request.IsAttack && config.HitInterval >= 0 && session.AttackStartedAt != null
+                        float wait = request.IsAttack && config.UsesCustomInterval && session.AttackStartedAt != null
                             ? CardEffectRuntime.RemainingInterval(config.HitInterval, System.Diagnostics.Stopwatch.GetElapsedTime(session.AttackStartedAt.Value).TotalSeconds)
                             : 0.15f;
                         await MegaCrit.Sts2.Core.Commands.Cmd.Wait(wait, session.Cancellation.Token);

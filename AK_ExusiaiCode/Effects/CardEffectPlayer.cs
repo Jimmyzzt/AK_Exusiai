@@ -58,7 +58,7 @@ internal static class CardEffectPlayer
         Creature owner, IReadOnlyList<Creature> targets, bool animate = true, bool attack = false)
     {
         playback.Cancellation.Token.ThrowIfCancellationRequested();
-        bool customCadence = attack && config.HitInterval >= 0;
+        bool customCadence = attack && config.UsesCustomInterval;
         if (customCadence) playback.AttackStartedAt = System.Diagnostics.Stopwatch.GetTimestamp();
         bool start = !playback.Started || config.Repeat == "per_hit";
         playback.Started = true;

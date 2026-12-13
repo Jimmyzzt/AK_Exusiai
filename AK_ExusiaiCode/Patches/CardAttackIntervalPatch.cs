@@ -17,6 +17,8 @@ namespace AK_Exusiai.Patches;
 internal sealed class CardAttackIntervalPatch : IPatchMethod
 {
     public static string PatchId => "card-preset-attack-interval";
+    public static bool IsCritical => false;
+    internal static bool Available { get; private set; }
     public static string Description => "Use an opted-in card preset's cadence for its final damage presentation wait";
 
     public static ModPatchTarget[] GetTargets() =>
@@ -38,6 +40,8 @@ internal sealed class CardAttackIntervalPatch : IPatchMethod
 
     public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions, MethodBase __originalMethod)
     {
+        // Harmony can run this again when another mod patches Damage.
+        Available = false;
         Type stateMachine = __originalMethod.DeclaringType ?? throw new InvalidOperationException("Missing Damage state machine.");
         FieldInfo Field(string name, Type type)
         {
@@ -49,7 +53,10 @@ internal sealed class CardAttackIntervalPatch : IPatchMethod
         FieldInfo source = Field("cardSource", typeof(CardModel));
         FieldInfo dealer = Field("dealer", typeof(Creature));
         FieldInfo props = Field("props", typeof(ValueProp));
-        var rewriter = HarmonyIlRewriter.From(instructions);
+        // Preserve the incoming IL (including earlier mods' labels and exception blocks)
+        // if the replacement would affect more than one wait.
+        var original = instructions.ToList();
+        var rewriter = HarmonyIlRewriter.From(original.Select(i => new CodeInstruction(i)));
         var report = HarmonyAsyncIl.ReplaceAwaitedCalls(rewriter, "replace Damage's final presentation wait", OriginalWait, _ =>
         [
             new CodeInstruction(OpCodes.Ldarg_0), new CodeInstruction(OpCodes.Ldfld, play),
@@ -58,8 +65,17 @@ internal sealed class CardAttackIntervalPatch : IPatchMethod
             new CodeInstruction(OpCodes.Ldarg_0), new CodeInstruction(OpCodes.Ldfld, props),
             new CodeInstruction(OpCodes.Call, ReplacementWait),
         ], code => code.Any(i => HarmonyIl.IsCallTo(i, ReplacementWait)));
-        report.RequireExactSitesOrAlreadySatisfied(1);
-        return rewriter.InstructionsChecked(report);
+        if (report.AlreadySatisfied
+                ? original.Count(i => HarmonyIl.IsCallTo(i, ReplacementWait)) != 1
+                : report.Matches != 1 || report.Applied != 1)
+        {
+            Entry.Logger.Warn($"Custom attack interval disabled; keeping existing attack timing. {report.Describe()}");
+            return original;
+        }
+
+        var rewritten = rewriter.InstructionsChecked(report);
+        Available = true;
+        return rewritten;
     }
 
     internal static Task WaitAfterDamage(float fastSeconds, float standardSeconds, bool ignoreCombatEnd, CancellationToken cancellationToken,
