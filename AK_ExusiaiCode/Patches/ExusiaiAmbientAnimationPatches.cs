@@ -36,7 +36,7 @@ internal static class ExusiaiAmbientAnimation
     {
         MegaSprite sprite = new(spineNode);
         owner.RunWhenSpineReady(sprite, animationState =>
-            animationState.Call("set_animation", animation, loop, 0));
+            animationState.SetAnimation(animation, loop));
     }
 
     internal static bool ContainsNodeNamed(Node node, string nodeName)

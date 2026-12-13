@@ -1,7 +1,5 @@
-using AK_Exusiai.Characters;
 using Godot;
 using MegaCrit.Sts2.Core.Bindings.MegaSpine;
-using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Nodes.Screens.GameOverScreen;
 using STS2RitsuLib.Patching.Models;
 
@@ -14,7 +12,7 @@ internal static class ExusiaiSpineAnimation
 
     internal static void PlayDeath(MegaAnimationState? animationState)
     {
-        animationState?.Call("set_animation", "Die", false, 0);
+        animationState?.SetAnimation("Die", loop: false);
     }
 
     internal static IEnumerable<Node> FindExusiaiSpineSprites(Node root)
@@ -40,26 +38,6 @@ internal static class ExusiaiSpineAnimation
         return path is not null
             && path.StartsWith(SkeletonDataRoot, StringComparison.Ordinal)
             && path.EndsWith("/combat_skeleton_data.tres", StringComparison.Ordinal);
-    }
-}
-
-internal sealed class ExusiaiDeathAnimationPatch : IPatchMethod
-{
-    public static string PatchId => "exusiai_death_animation_case_compatibility";
-    public static string Description =>
-        "Play Exusiai's case-sensitive Die animation before the base death sequence";
-
-    public static ModPatchTarget[] GetTargets() =>
-    [
-        PatchTarget.Method<NCreature>(nameof(NCreature.StartDeathAnim), [typeof(bool)]),
-    ];
-
-    public static void Prefix(NCreature __instance)
-    {
-        if (__instance.Entity.Player?.Character is not Exusiai || !__instance.HasSpineAnimation)
-            return;
-
-        ExusiaiSpineAnimation.PlayDeath(__instance.SpineAnimation.GetAnimationState());
     }
 }
 

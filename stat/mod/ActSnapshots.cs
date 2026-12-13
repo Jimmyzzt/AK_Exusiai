@@ -35,7 +35,7 @@ internal static class ActSnapshots
     }
     internal static void Boundary(ActEnteringEvent evt, string token)
     {
-        var state = evt.RunManager.State;
+        var state = evt.RunManager.DebugOnlyGetState();
         if (state == null || _path == null) return;
         var me = LocalContext.GetMe(state);
         if (me == null || me.Character.Id.Entry != ModelDb.GetId<Characters.Exusiai>().Entry || evt.TargetActIndex <= 0) return;

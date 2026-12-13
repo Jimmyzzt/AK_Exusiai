@@ -50,7 +50,6 @@ public partial class Entry
         _patcher.RegisterPatch<RelicLogisticsInventorySortPatch>();
         _patcher.RegisterPatch<RelicSelectionLayoutPatch>();
         _patcher.RegisterPatch<RelicSelectionDefaultFocusPatch>();
-        _patcher.RegisterPatch<ExusiaiDeathAnimationPatch>();
         _patcher.RegisterPatch<ExusiaiGameOverAnimationPatch>();
         _patcher.RegisterPatch<ExusiaiNewCovenantCombatAnimationPatch>();
         _patcher.RegisterPatch<ExusiaiPlayerVisualsPatch>();

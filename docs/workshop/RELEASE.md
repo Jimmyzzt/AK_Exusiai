@@ -1,6 +1,6 @@
 # 能天使 Mod 发布流程
 
-此页统一维护发布构建、Steam 创意工坊与 GitHub Release 的操作。以后发布流程、核验和回滚说明都更新在这里。工坊介绍源稿和历史更新记录仍各自保存。
+此页统一维护发布构建、Steam 创意工坊与 GitHub Release 的操作。以后发布流程、核验和回滚说明都更新在这里。本目录只保留最新版中英更新说明。发布前将旧版 changelog 移到 `docs/archive/`，并更新引用。
 
 ## 构建发布包
 
@@ -16,7 +16,7 @@
 
 ## Steam 创意工坊
 
-在 Windows 上保持 Steam 登录条目所有者账号。正式版（`public`）默认使用脚本，先检查再上传。测试版（`public-beta`）由维护者手动上传。
+在 Windows 上保持 Steam 登录条目所有者账号。正式版（`public`）和测试版（`public-beta`）均可用脚本发布。按本次授权的分支分别检查、上传并核验。
 
 ```powershell
 ./tools/release/upload-workshop.ps1 -Branch public
@@ -36,15 +36,15 @@
 在仓库根目录运行：
 
 ```powershell
-./tools/release/package-github-release.ps1 -Tag v1.3.1
+./tools/release/package-github-release.ps1 -Tag v1.3.3
 ```
 
-`dist/github/v1.3.1/` 会生成两个 ZIP，各只包含 Mod 的 DLL、PCK 和 JSON。文件名标注游戏分支和清单要求的最低游戏版本。玩家只需下载与自己的游戏分支匹配的一份，并单独安装对应的 RitsuLib。
+`dist/github/v1.3.3/` 会生成两个 ZIP，各只包含 Mod 的 DLL、PCK 和 JSON。文件名标注游戏分支和清单要求的最低游戏版本。玩家只需下载与自己的游戏分支匹配的一份，并单独安装对应的 RitsuLib。
 
 将两个 ZIP 附加到同一个 GitHub Release。也可以在 `gh auth status` 验证登录后，由脚本创建草稿：
 
 ```powershell
-./tools/release/package-github-release.ps1 -Tag v1.3.1 -UploadDraft -TargetCommit <构建两份包时使用的完整提交 SHA>
+./tools/release/package-github-release.ps1 -Tag v1.3.3 -UploadDraft -TargetCommit <构建两份包时使用的完整提交 SHA>
 ```
 
 使用新的发布标签。检查草稿里的目标提交、两个附件及更新说明后，在 GitHub 上发布。构建所用的游戏 DLL 留在本机。

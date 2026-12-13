@@ -194,7 +194,7 @@ dotnet build .\AK_Exusiai.csproj /p:RunPckExport=false /p:CopyModOnBuild=false
 - 公共仓库介绍只介绍 Mod，不自行填写维护者与合作者的分工。素材来源集中于 `docs/archive/CREDITS.md` 及各 `SOURCES.md`；`free` 目录名不代表已确认任意用途的许可，不擅自为全部素材或共同代码选择许可证。
 - 正式发布所需的构建、工坊上传和 GitHub Release 流程统一见 [发布流程](docs/workshop/RELEASE.md)。以后发布相关操作说明也更新在该文档。
 - 工具按用途放在 `tools/` 子目录，入口和命令见 [工具索引](tools/README.md)。
-- 工坊介绍源稿位于 `docs/workshop/description.zh-CN.md` 和 `docs/workshop/description.en.md`；更新说明也在该目录。上传包仅使用本 Mod 的 DLL/PCK/JSON；工坊依赖 ID、Mod ID、Git tag 是不同字段。正式发布时统一清单版本和更新记录，保留现有标签与工坊条目 ID。
+- 工坊介绍源稿位于 `docs/workshop/description.zh-CN.md` 和 `docs/workshop/description.en.md`。此目录仅保留最新版中英更新说明，旧版移入 `docs/archive/` 并更新引用。上传包仅使用本 Mod 的 DLL/PCK/JSON；工坊依赖 ID、Mod ID、Git tag 是不同字段。正式发布时统一清单版本和更新记录，保留现有标签与工坊条目 ID。
 
 ## 8. 参考资料优先级
 

@@ -1,0 +1,2 @@
+- 修复了能天使死亡后单人战斗无法结算、联机战斗无法继续的问题。Fixed a bug that prevented the defeat screen from appearing in solo play and stalled multiplayer combat when Exusiai died.
+- 修复了休息处和商店的角色动画错误，以及跨幕时牌组统计可能缺失的问题。Fixed character animation errors at rest sites and shops, and a bug that could leave deck statistics incomplete between acts.

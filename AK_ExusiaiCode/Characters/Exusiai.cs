@@ -94,6 +94,7 @@ public sealed class Exusiai :
         CreatureAnimator animator = new(start, controller);
         animator.AddAnyState("Start", start);
         animator.AddAnyState("Idle", idle);
+        // NCreature.StartDeathAnim already fires Dead. Keep combat death on this single path.
         animator.AddAnyState("Dead", dead);
         animator.AddAnyState("Hit", hit);
         // A late remote selection can change the skeleton without rebuilding the animator.
@@ -131,11 +132,8 @@ public sealed class Exusiai :
         Node restSiteRoot,
         CharacterModel character)
     {
-        return ModAnimStateMachines.StandardRestSiteCue(
-            restSiteRoot,
-            character,
-            idleName: "Sit",
-            relaxedName: "Sit");
+        // ExusiaiRestSiteCharacterReadyPatch owns the per-player Sit track.
+        return null;
     }
 
     public static bool DidSpendAmmo(CardPlay cardPlay) =>
